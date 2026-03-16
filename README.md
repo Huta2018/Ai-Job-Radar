@@ -90,8 +90,8 @@ streamlit run app.py
 
 ---
 
-## Possible Future Improvements
-
+## Future Improvements
+- Improved resume and job matching score
 - Improved job relevance scoring using large language models  
 - Integration with LinkedIn or additional job APIs  
 - Salary estimation and analytics  
