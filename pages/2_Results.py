@@ -9,6 +9,7 @@ from core.resume import extract_resume_text
 from core.fetchers import fetch_google_jobs
 from core.search import filter_jobs
 from core.scoring import rank_jobs
+from core.tracker import track_job, get_tracked_status
 
 from openai import OpenAI
 from supabase import create_client
@@ -826,6 +827,60 @@ for i, job in enumerate(filtered_jobs, start=1):
 
                     st.write("•", sentence)
 
+
+
+        # -------------------------
+        # Save and Track Jobs
+        # -------------------------
+
+        tracked_status = get_tracked_status(job)
+
+        save_col, apply_col = st.columns(2)
+
+        with save_col:
+
+            if st.button(
+                "🔖 Saved" if tracked_status else "🔖 Save Job",
+                key=f"save_job_{job_id}",
+                disabled=tracked_status is not None,
+                use_container_width=True
+            ):
+
+                track_job(job, status="Saved")
+
+                st.rerun()
+
+        with apply_col:
+
+            if st.button(
+                (
+                    "Mark as Applied"
+                    if tracked_status in (None, "Saved")
+                    else f"Status: {tracked_status}"
+                ),
+                key=f"apply_job_{job_id}",
+                disabled=(
+                    tracked_status not in (None, "Saved")
+                ),
+                type="primary",
+                use_container_width=True
+            ):
+
+                track_job(job, status="Applied")
+
+                st.rerun()
+
+        if tracked_status:
+
+            st.caption(
+                f"Tracked application status: {tracked_status}"
+            )
+
+            st.page_link(
+                "pages/3_Applied.py",
+                label="Open Application Tracker",
+                icon="📋"
+            )
 
         # -------------------------
         # Full Job Description
