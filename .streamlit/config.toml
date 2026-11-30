@@ -11,3 +11,11 @@ maxUploadSize = 10
 
 [browser]
 gatherUsageStats = false
+[client]
+showSidebarNavigation = false
+
+[theme.sidebar]
+backgroundColor = "#102B50"
+secondaryBackgroundColor = "#1E406B"
+textColor = "#FFFFFF"
+primaryColor = "#60A5FA"

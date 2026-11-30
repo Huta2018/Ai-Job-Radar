@@ -1,4 +1,3 @@
-
 import streamlit as st
 import re
 import uuid
@@ -8,11 +7,12 @@ from urllib.parse import urlencode, urlparse
 
 from core.resume import extract_resume_text
 from core.fetchers import fetch_google_jobs
+from core.search import filter_jobs
 from core.scoring import rank_jobs
 
 from openai import OpenAI
 from supabase import create_client
-
+from core.navigation import render_sidebar
 
 # ---------------------------------
 # Page Configuration
@@ -23,6 +23,8 @@ st.set_page_config(
     page_icon="🔎",
     layout="wide"
 )
+
+render_sidebar()
 
 
 
@@ -176,12 +178,20 @@ try:
     with st.spinner("Searching for relevant jobs..."):
 
         jobs = fetch_google_jobs(
-            query=query,
-            location=country,
+            query=st.session_state.get(
+                "search_query", query
+            ),
+            location=st.session_state.get(
+                "search_location", country
+            ),
             country_code=country_code,
             api_key=SERP_API_KEY,
-            max_pages=5,
-            max_jobs=50
+            max_pages=st.session_state.get(
+                "max_pages", 5
+            ),
+            max_jobs=st.session_state.get(
+                "max_jobs", 50
+            )
         )
 
 except (ValueError, RuntimeError) as error:
@@ -209,6 +219,76 @@ if not jobs:
 # Resume Similarity Scoring
 # ---------------------------------
 
+
+
+
+# ---------------------------------
+# Advanced Search Preferences
+# ---------------------------------
+
+retrieved_count = len(jobs)
+
+jobs = filter_jobs(
+    jobs,
+    st.session_state
+)
+
+st.caption(
+    f"{len(jobs)} of {retrieved_count} retrieved "
+    "jobs meet the selected preference filters."
+)
+
+if not jobs:
+
+    st.warning(
+        "No retrieved jobs match the selected preferences. "
+        "Try broadening your search."
+    )
+
+    st.page_link(
+        "app.py",
+        label="Modify Search"
+    )
+
+    st.stop()
+
+with st.expander("Your Search Preferences"):
+
+    preferences = {
+        "Location": st.session_state.get(
+            "search_location", country
+        ),
+        "Work arrangement": st.session_state.get(
+            "work_arrangement", "Any"
+        ),
+        "Employment type": st.session_state.get(
+            "employment_type", "Any"
+        ),
+        "Experience level": st.session_state.get(
+            "experience_level", "Any"
+        ),
+        "Date posted": st.session_state.get(
+            "date_posted", "Any time"
+        ),
+        "Maximum results": st.session_state.get(
+            "max_jobs", 50
+        )
+    }
+
+    for name, value in preferences.items():
+
+        st.write(f"**{name}:** {value}")
+
+    st.caption(
+        "Location and query preferences influence "
+        "retrieval. Other filters use available job "
+        "metadata and approximate text detection."
+    )
+
+    st.page_link(
+        "app.py",
+        label="Modify Search"
+    )
 
 
 # ---------------------------------
@@ -673,6 +753,31 @@ for i, job in enumerate(filtered_jobs, start=1):
             )
 
 
+
+
+        work_label = job.get(
+            "work_arrangement", "Unknown"
+        )
+
+        experience_label = job.get(
+            "experience_level", "Unknown"
+        )
+
+        st.caption(
+            f"Work arrangement: {work_label} | "
+            f"Experience: {experience_label}"
+        )
+
+        unknown = job.get(
+            "unknown_preferences", []
+        )
+
+        if unknown:
+
+            st.caption(
+                "Unverified preferences: "
+                + ", ".join(unknown)
+            )
 
         # -------------------------
         # Job Information

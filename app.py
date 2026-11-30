@@ -1,6 +1,6 @@
-
 import streamlit as st
-
+from core.search import render_search_form
+from core.navigation import render_sidebar
 # --------------------------------------------------
 # Page configuration
 # --------------------------------------------------
@@ -9,6 +9,8 @@ st.set_page_config(
     page_icon="🧭",
     layout="wide"
 )
+
+render_sidebar()
 
 # --------------------------------------------------
 # Homepage styling
@@ -69,63 +71,14 @@ main, info = st.columns([3, 2], gap="large")
 with main:
 
     st.subheader("Find matching jobs")
-    st.caption("Start with your resume and target role.")
 
-    with st.form("home_search"):
+    render_search_form("homepage_search")
 
-        resume_file = st.file_uploader(
-            "Upload your resume (PDF or DOCX)",
-            type=["pdf", "docx"]
-        )
-
-        role = st.text_input(
-            "Target job role",
-            placeholder="e.g., Data Scientist",
-            value=st.session_state.get("query", "")
-        )
-
-        country = st.selectbox(
-            "Country",
-            countries,
-            format_func=lambda x: x[0],
-            index=next(
-                (
-                    i for i, c in enumerate(countries)
-                    if c[1] == st.session_state.get("country_code")
-                ),
-                0
-            )
-        )
-
-        submitted = st.form_submit_button(
-            "Find Matching Jobs",
-            type="primary",
-            use_container_width=True
-        )
-
-    # Validate inputs and navigate to Results
-    if submitted:
-
-        if not role.strip():
-            st.warning("Please enter a job role.")
-
-        elif resume_file is None or resume_file.size == 0:
-            st.warning("Please upload a nonempty PDF or DOCX resume.")
-
-        else:
-
-            st.session_state.update(
-                query=role.strip(),
-                country_name=country[0],
-                country_code=country[1],
-                resume_bytes=resume_file.getvalue()
-            )
-
-            st.switch_page("pages/2_Results.py")
 
 # --------------------------------------------------
 # Information section
 # --------------------------------------------------
+
 with info:
 
     st.subheader("How it works")
@@ -139,7 +92,7 @@ with info:
     st.markdown("""
     **2. Discover relevant jobs**
 
-    Search job listings and rank them by text
+    Search job listings and rank them by AI-based
     similarity to your resume.
     """)
 
