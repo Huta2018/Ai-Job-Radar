@@ -42,6 +42,12 @@ def render_sidebar():
         )
 
         st.page_link(
+            "pages/5_Resume_Studio.py",
+            label="Resume Studio",
+            icon="📄"
+        )
+
+        st.page_link(
             "pages/4_account.py",
             label="My Account",
             icon="👤"
