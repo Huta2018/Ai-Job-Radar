@@ -111,7 +111,22 @@ def fetch_google_jobs(
                 message = "Please check your SerpAPI credentials."
 
             else:
-                message = f"Job search failed (HTTP {status})."
+                try:
+                    detail = response.json().get("error", "")
+                except ValueError:
+                    detail = ""
+
+                detail = str(detail or "No additional details provided.")
+
+                # Never display the API credential.
+                if api_key:
+                    detail = detail.replace(api_key, "[REDACTED]")
+
+                message = (
+                    f"Job search failed (HTTP {status}) "
+                    f"on page {page + 1}. "
+                    f"Details: {detail[:500]}"
+                )
 
             raise RuntimeError(message) from None
 
