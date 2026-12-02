@@ -1,4 +1,5 @@
 import streamlit as st
+
 from core.auth import get_current_user
 
 
@@ -6,11 +7,32 @@ def render_sidebar():
 
     with st.sidebar:
 
-        st.markdown("## 🧭 AI Job Radar")
+        # Application branding
 
-        st.caption("Career Intelligence Platform")
+        st.html("""
+        <div style="padding: 12px 0 5px 0;">
+
+            <div style="
+                font-size: 24px;
+                font-weight: 750;
+                margin-bottom: 5px;
+            ">
+                🧭 AI Job Radar
+            </div>
+
+            <div style="
+                font-size: 12px;
+                opacity: 0.8;
+            ">
+                Your intelligent career companion
+            </div>
+
+        </div>
+        """)
 
         st.divider()
+
+        # Job discovery
 
         st.caption("DISCOVER")
 
@@ -32,13 +54,9 @@ def render_sidebar():
             icon="🎯"
         )
 
-        st.page_link(
-            "pages/7_Demo.py",
-            label="Interactive Demo",
-            icon="🚀"
-        )
-
         st.divider()
+
+        # Personal career workspace
 
         st.caption("MY WORKSPACE")
 
@@ -68,13 +86,33 @@ def render_sidebar():
 
         st.divider()
 
+        # Portfolio and technical information
+
+        st.caption("EXPLORE PROJECT")
+
+        st.page_link(
+            "pages/7_Demo.py",
+            label="Interactive Demo",
+            icon="🚀"
+        )
+
+        st.page_link(
+            "pages/8_Technology.py",
+            label="Technology",
+            icon="⚙️"
+        )
+
+        st.divider()
+
+        # Authentication status
+
         user = get_current_user()
 
         if user is not None:
 
             metadata = user.user_metadata or {}
 
-            st.success(
+            st.caption(
                 "Signed in as "
                 + (
                     metadata.get("full_name")
@@ -87,7 +125,32 @@ def render_sidebar():
 
             st.caption("Guest mode")
 
-        st.divider()
+        # Developer attribution
 
-        st.caption("AI Job Radar · Version 2.0")
-        st.caption("Intelligent Career Discovery")
+        st.html("""
+        <div style="
+            padding-top: 15px;
+            font-size: 12px;
+            line-height: 1.7;
+        ">
+
+            <div style="opacity: 0.75;">
+                Designed and developed by
+            </div>
+
+            <div style="
+                font-weight: 650;
+                font-size: 13px;
+            ">
+                Huta Raj Banjade, Ph.D.
+            </div>
+
+            <div style="
+                opacity: 0.65;
+                margin-top: 8px;
+            ">
+                Version 3.0 · Portfolio Beta
+            </div>
+
+        </div>
+        """)

@@ -8,3 +8,4 @@ openai
 sentence-transformers
 pandas
 numpy
+graphviz
