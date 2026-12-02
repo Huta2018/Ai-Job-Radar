@@ -1,4 +1,5 @@
 import streamlit as st
+from core.auth import get_current_user
 
 
 def render_sidebar():
@@ -48,10 +49,37 @@ def render_sidebar():
         )
 
         st.page_link(
+            "pages/6_Career_Analytics.py",
+            label="Career Analytics",
+            icon="📊"
+        )
+
+        st.page_link(
             "pages/4_account.py",
             label="My Account",
             icon="👤"
         )
+
+        st.divider()
+
+        user = get_current_user()
+
+        if user is not None:
+
+            metadata = user.user_metadata or {}
+
+            st.success(
+                "Signed in as "
+                + (
+                    metadata.get("full_name")
+                    or user.email
+                    or "User"
+                )
+            )
+
+        else:
+
+            st.caption("Guest mode")
 
         st.divider()
 
