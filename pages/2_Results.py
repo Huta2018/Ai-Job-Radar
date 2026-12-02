@@ -9,6 +9,13 @@ from core.resume import extract_resume_text
 from core.fetchers import fetch_google_jobs
 from core.search import filter_jobs
 from core.scoring import rank_jobs
+
+from core.job_ui import (
+    apply_job_styles,
+    render_match_ring,
+    render_skill_tags
+)
+
 from core.tracker import track_job, get_tracked_status
 
 from openai import OpenAI
@@ -26,6 +33,8 @@ st.set_page_config(
 )
 
 render_sidebar()
+
+apply_job_styles()
 
 
 
@@ -113,8 +122,8 @@ st.markdown("""
 </style>
 
 <div class="results-header">
-    <h1>🔎 Job Results</h1>
-    <p>Discover opportunities aligned with your resume.</p>
+    <h1>Your Job Matches</h1>
+    <p>Explore personalized opportunities ranked by your resume relevance and skills.</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -661,13 +670,18 @@ for i, job in enumerate(filtered_jobs, start=1):
 
         with score_col:
 
-            st.metric(
-                "Similarity",
-                f"{score:.1f}%"
-            )
+            render_match_ring(score)
 
-        st.progress(
-            min(max(float(score) / 100, 0.0), 1.0)
+        render_skill_tags(
+            job.get("matched_skills", []),
+            "Matching Skills",
+            variant="match"
+        )
+
+        render_skill_tags(
+            job.get("missing_skills", []),
+            "Potential Skill Gaps",
+            variant="gap"
         )
 
 
