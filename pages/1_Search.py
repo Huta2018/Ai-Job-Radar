@@ -1,68 +1,22 @@
 import streamlit as st
 
-st.title("🔎 AI Job Radar – Search")
+from core.navigation import render_sidebar
+from core.search import render_search_form
 
-st.write("Upload your resume and search for matching jobs.")
 
-# -----------------------------
-# Resume Upload
-# -----------------------------
-
-resume_file = st.file_uploader(
-    "Upload Resume (PDF or DOCX)",
-    type=["pdf", "docx"]
+st.set_page_config(
+    page_title="Job Search | AI Job Radar",
+    page_icon="🔍",
+    layout="wide"
 )
 
-# -----------------------------
-# Job Role Input
-# -----------------------------
+render_sidebar()
 
-role = st.text_input(
-    "Enter job role (e.g., Data Scientist)"
+st.title("🔍 Advanced Job Search")
+
+st.caption(
+    "Find opportunities aligned with your "
+    "resume and career preferences."
 )
 
-# -----------------------------
-# Country Selection
-# -----------------------------
-
-countries = [
-    ("United States", "us"),
-    ("Canada", "ca"),
-    ("United Kingdom", "uk"),
-    ("Australia", "au"),
-    ("Germany", "de"),
-    ("Netherlands", "nl"),
-    ("India", "in"),
-    ("Singapore", "sg")
-]
-
-country = st.selectbox(
-    "Select country for job search",
-    countries,
-    format_func=lambda x: x[0]
-)
-
-# -----------------------------
-# Search Button
-# -----------------------------
-
-if st.button("Search Jobs"):
-
-    if not role:
-        st.warning("Please enter a job role.")
-        st.stop()
-
-    if resume_file is None:
-        st.warning("Please upload your resume.")
-        st.stop()
-
-    # Save inputs to session
-    st.session_state["query"] = role
-    st.session_state["country_name"] = country[0]
-    st.session_state["country_code"] = country[1]
-
-    # Save resume bytes
-    st.session_state["resume_bytes"] = resume_file.read()
-
-    # Go to results page
-    st.switch_page("pages/2_Results.py")
+render_search_form("dedicated_job_search")

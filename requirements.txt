@@ -1,8 +1,8 @@
-streamlit
+streamlit>=1.40
 requests
-pandas
 pdfminer.six
 python-docx
 scikit-learn
 supabase
 openai
+sentence-transformer
