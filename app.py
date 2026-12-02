@@ -1,122 +1,277 @@
 import streamlit as st
-from core.search import render_search_form
+
 from core.navigation import render_sidebar
-# --------------------------------------------------
-# Page configuration
-# --------------------------------------------------
-st.set_page_config(
-    page_title="AI Job Radar",
-    page_icon="🧭",
-    layout="wide"
+from core.search import render_search_form
+
+from core.branding import (
+    apply_branding,
+    render_hero,
+    render_capabilities,
+    render_features,
+    render_technology,
+    render_footer
 )
+
+
+# ---------------------------------
+# Page configuration
+# ---------------------------------
+
+st.set_page_config(
+
+    page_title="AI Job Radar | Career Intelligence",
+
+    page_icon="🧭",
+
+    layout="wide"
+
+)
+
+
+apply_branding()
 
 render_sidebar()
 
-# --------------------------------------------------
-# Homepage styling
-# --------------------------------------------------
-st.markdown("""
-<style>
-.radar-hero {
-    background: #102b50;
-    color: white;
-    padding: 2rem;
-    border-radius: 16px;
-    margin-bottom: 1.5rem;
-}
 
-.radar-hero h1 {
-    color: white;
-    margin: 0;
-    font-size: 2.4rem;
-}
+# ---------------------------------
+# Professional landing page
+# ---------------------------------
 
-.radar-hero p {
-    color: #e0eaf8;
-    margin-bottom: 0;
-}
-</style>
+render_hero()
 
-<div class="radar-hero">
-    <h1>🧭 AI Job Radar</h1>
-    <p>
-        Find your next opportunity. Discover jobs aligned
-        with your skills, experience and career goals.
-    </p>
-</div>
-""", unsafe_allow_html=True)
+left, right = st.columns(2)
 
-# --------------------------------------------------
-# Supported countries
-# --------------------------------------------------
-countries = [
-    ("United States", "us"),
-    ("Canada", "ca"),
-    ("United Kingdom", "uk"),
-    ("Australia", "au"),
-    ("Germany", "de"),
-    ("Netherlands", "nl"),
-    ("India", "in"),
-    ("Singapore", "sg")
-]
+with left:
 
-# --------------------------------------------------
-# Homepage layout
-# --------------------------------------------------
-main, info = st.columns([3, 2], gap="large")
+    if st.button(
 
-# --------------------------------------------------
-# Job search section
-# --------------------------------------------------
-with main:
+        "🔍 Find My Job Matches",
 
-    st.subheader("Find matching jobs")
+        type="primary",
 
-    render_search_form("homepage_search")
+        use_container_width=True
 
+    ):
 
-# --------------------------------------------------
-# Information section
-# --------------------------------------------------
+        st.switch_page("pages/1_Search.py")
 
-with info:
+with right:
 
-    st.subheader("How it works")
+    st.link_button(
 
-    st.markdown("""
-    **1. Upload your resume**
+        "View Project on GitHub",
 
-   Upload your current resume in PDF or DOCX format.
-    """)
+        "https://github.com/Huta2018/Ai-Job-Radar",
 
-    st.markdown("""
-    **2. Discover relevant jobs**
+        use_container_width=True
 
-    Search job listings and rank them by AI-based
-    similarity to your resume.
-    """)
-
-    st.markdown("""
-    **3. Prepare your application**
-
-    Generate resume improvement suggestions and
-    a short cover letter for a selected job.
-    """)
-
-    st.info(
-        "Your resume is held in session memory by this "
-        "application. If you request AI-generated "
-        "application materials, extracted resume text "
-        "and the job description are sent to OpenAI "
-        "for processing."
     )
 
-# --------------------------------------------------
-# Footer
-# --------------------------------------------------
+
+# ---------------------------------
+# Technical capability metrics
+# ---------------------------------
+
+render_capabilities()
+
+
+# ---------------------------------
+# Application features
+# ---------------------------------
+
+render_features()
+
+
+# ---------------------------------
+# Explore career workspace
+# ---------------------------------
+
+st.subheader("Explore Your Career Workspace")
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+
+    with st.container(border=True):
+
+        st.markdown("### 📄 Resume Studio")
+
+        st.caption(
+            "Create tailored resumes and "
+            "professional cover letters."
+        )
+
+        st.page_link(
+
+            "pages/5_Resume_Studio.py",
+
+            label="Open Resume Studio",
+
+            icon="📄"
+
+        )
+
+with col2:
+
+    with st.container(border=True):
+
+        st.markdown("### 📊 Career Analytics")
+
+        st.caption(
+            "Understand your skills and "
+            "resume-job relevance."
+        )
+
+        st.page_link(
+
+            "pages/6_Career_Analytics.py",
+
+            label="Explore Analytics",
+
+            icon="📊"
+
+        )
+
+with col3:
+
+    with st.container(border=True):
+
+        st.markdown("### 📋 Application Tracker")
+
+        st.caption(
+            "Manage your opportunities "
+            "and application progress."
+        )
+
+        st.page_link(
+
+            "pages/3_Applied.py",
+
+            label="Track Applications",
+
+            icon="📋"
+
+        )
+
+
+# ---------------------------------
+# Inline advanced search
+# ---------------------------------
+
 st.divider()
 
+st.subheader("Discover Your Next Opportunity")
+
 st.caption(
-    "AI Job Radar · Beta | Match scores indicate "
-    "text relevance, not hiring probability."
+    "Upload your resume and personalize "
+    "your job search."
 )
+
+search_col, info_col = st.columns(
+    [3, 2],
+    gap="large"
+)
+
+with search_col:
+
+    render_search_form("homepage_search_v3")
+
+with info_col:
+
+    st.markdown("### How it works")
+
+    st.markdown("""
+
+    **01 — Upload your resume**
+
+    Provide your current PDF or DOCX resume.
+
+    **02 — Discover opportunities**
+
+    Retrieve job listings based on your
+    career preferences.
+
+    **03 — Analyze your AI matches**
+
+    Compare semantic relevance, skill
+    coverage and keyword similarity.
+
+    **04 — Prepare your application**
+
+    Save opportunities and generate
+    personalized application documents.
+
+    """)
+
+    with st.expander("Privacy and data processing"):
+
+        st.write(
+            "Your uploaded resume is processed "
+            "within the current application session."
+        )
+
+        st.write(
+            "If you request AI-generated documents, "
+            "the extracted resume text and job "
+            "description are sent to OpenAI."
+        )
+
+        st.write(
+            "Permanent authenticated workspace "
+            "storage is still under development."
+        )
+
+
+# ---------------------------------
+# Technology stack
+# ---------------------------------
+
+render_technology()
+
+
+# ---------------------------------
+# Portfolio information
+# ---------------------------------
+
+with st.expander("About This Project"):
+
+    st.markdown("""
+
+    ### AI Job Radar
+
+    AI Job Radar is an independent applied AI
+    and machine learning project designed to
+    address the challenge of finding relevant
+    career opportunities.
+
+    The platform combines:
+
+    - Live job data ingestion
+    - Natural language processing
+    - Transformer-based semantic embeddings
+    - Explainable relevance ranking
+    - Rule-based skill extraction
+    - Generative AI workflows
+    - Interactive career analytics
+    - Session-level performance optimization
+
+    The matching model uses a weighted combination
+    of semantic similarity, skill coverage and
+    TF-IDF cosine similarity.
+
+    The initial scoring weights are heuristic.
+    Formal ranking evaluation and benchmarking
+    are planned.
+
+    """)
+
+    st.link_button(
+
+        "Explore Source Code",
+
+        "https://github.com/Huta2018/Ai-Job-Radar"
+
+    )
+
+
+render_footer()
