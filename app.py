@@ -1,4 +1,9 @@
 import streamlit as st
+from core.portfolio_style import (
+    apply_portfolio_style,
+    render_page_header
+)
+
 
 from core.navigation import render_sidebar
 
@@ -30,6 +35,8 @@ st.set_page_config(
 apply_branding()
 
 render_sidebar()
+
+apply_portfolio_style()
 
 
 # ---------------------------------

@@ -1,4 +1,9 @@
 import streamlit as st
+from core.portfolio_style import (
+    apply_portfolio_style,
+    render_page_header
+)
+
 
 from core.navigation import render_sidebar
 from core.search import render_search_form
@@ -11,6 +16,8 @@ st.set_page_config(
 )
 
 render_sidebar()
+
+apply_portfolio_style()
 
 st.title("🔍 Advanced Job Search")
 

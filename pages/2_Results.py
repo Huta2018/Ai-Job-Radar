@@ -1,4 +1,9 @@
 import streamlit as st
+from core.portfolio_style import (
+    apply_portfolio_style,
+    render_page_header
+)
+
 import re
 import uuid
 import hashlib
@@ -33,6 +38,8 @@ st.set_page_config(
 )
 
 render_sidebar()
+
+apply_portfolio_style()
 
 apply_job_styles()
 
@@ -100,32 +107,7 @@ if not SERP_API_KEY:
 # Page Header
 # ---------------------------------
 
-st.markdown("""
-<style>
-.results-header {
-    background: #102b50;
-    color: white;
-    padding: 1.5rem 2rem;
-    border-radius: 16px;
-    margin-bottom: 1.5rem;
-}
-
-.results-header h1 {
-    color: white;
-    margin: 0;
-}
-
-.results-header p {
-    color: #e0eaf8;
-    margin-bottom: 0;
-}
-</style>
-
-<div class="results-header">
-    <h1>Your Job Matches</h1>
-    <p>Explore personalized opportunities ranked by your resume relevance and skills.</p>
-</div>
-""", unsafe_allow_html=True)
+st.html('\n<style>\n.results-header {\n    background: #102b50;\n    color: white;\n    padding: 1.5rem 2rem;\n    border-radius: 16px;\n    margin-bottom: 1.5rem;\n}\n\n.results-header h1 {\n    color: white;\n    margin: 0;\n}\n\n.results-header p {\n    color: #e0eaf8;\n    margin-bottom: 0;\n}\n</style>\n\n<div class="results-header">\n    <h1>Your Job Matches</h1>\n    <p>Explore personalized opportunities ranked by your resume relevance and skills.</p>\n</div>\n')
 
 
 # ---------------------------------

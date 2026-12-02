@@ -1,4 +1,9 @@
 import streamlit as st
+from core.portfolio_style import (
+    apply_portfolio_style,
+    render_page_header
+)
+
 import pandas as pd
 
 from datetime import date
@@ -34,40 +39,18 @@ st.set_page_config(
 
 render_sidebar()
 
+apply_portfolio_style()
+
 
 # ---------------------------------
 # Branded header
 # ---------------------------------
 
-st.markdown("""
-<style>
-.analytics-header {
-    background: #102b50;
-    color: white;
-    padding: 1.5rem 2rem;
-    border-radius: 16px;
-    margin-bottom: 1.5rem;
-}
-
-.analytics-header h1 {
-    color: white;
-    margin: 0;
-}
-
-.analytics-header p {
-    color: #e0eaf8;
-    margin-bottom: 0;
-}
-</style>
-
-<div class="analytics-header">
-    <h1>📊 Career Analytics</h1>
-    <p>
-        Turn your job search into actionable
-        career intelligence.
-    </p>
-</div>
-""", unsafe_allow_html=True)
+render_page_header(
+    'Career Analytics',
+    'Understand your resume relevance, skill demand and career opportunities.',
+    'DATA-DRIVEN CAREER INTELLIGENCE'
+)
 
 
 # ---------------------------------

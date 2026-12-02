@@ -1,4 +1,9 @@
 import streamlit as st
+from core.portfolio_style import (
+    apply_portfolio_style,
+    render_page_header
+)
+
 import csv
 import io
 
@@ -26,40 +31,18 @@ st.set_page_config(
 
 render_sidebar()
 
+apply_portfolio_style()
+
 
 # ---------------------------------
 # Page Header
 # ---------------------------------
 
-st.markdown("""
-<style>
-.tracker-header {
-    background: #102b50;
-    color: white;
-    padding: 1.5rem 2rem;
-    border-radius: 16px;
-    margin-bottom: 1.5rem;
-}
-
-.tracker-header h1 {
-    color: white;
-    margin: 0;
-}
-
-.tracker-header p {
-    color: #e0eaf8;
-    margin-bottom: 0;
-}
-</style>
-
-<div class="tracker-header">
-    <h1>📋 Application Tracker</h1>
-    <p>
-        Manage your opportunities and monitor
-        your career progress.
-    </p>
-</div>
-""", unsafe_allow_html=True)
+render_page_header(
+    'Application Tracker',
+    'Organize your opportunities, manage applications and monitor your progress.',
+    'YOUR CAREER WORKSPACE'
+)
 
 
 # ---------------------------------
