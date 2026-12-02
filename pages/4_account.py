@@ -1,4 +1,9 @@
 import streamlit as st
+from core.portfolio_style import (
+    apply_portfolio_style,
+    render_page_header
+)
+
 
 from core.navigation import render_sidebar
 
@@ -20,28 +25,14 @@ st.set_page_config(
 
 render_sidebar()
 
+apply_portfolio_style()
+
 
 # ---------------------------------
 # Page header
 # ---------------------------------
 
-st.markdown("""
-<div style="
-    background: #102B50;
-    color: white;
-    padding: 28px;
-    border-radius: 16px;
-    margin-bottom: 24px;
-">
-    <h1 style="color:white; margin:0;">
-        👤 My Account
-    </h1>
-
-    <p style="color:#E0EAF8;">
-        Your personal career workspace.
-    </p>
-</div>
-""", unsafe_allow_html=True)
+st.html('\n<div style="\n    background: #102B50;\n    color: white;\n    padding: 28px;\n    border-radius: 16px;\n    margin-bottom: 24px;\n">\n    <h1 style="color:white; margin:0;">\n        👤 My Account\n    </h1>\n\n    <p style="color:#E0EAF8;">\n        Your personal career workspace.\n    </p>\n</div>\n')
 
 
 # ---------------------------------

@@ -1,4 +1,9 @@
 import streamlit as st
+from core.portfolio_style import (
+    apply_portfolio_style,
+    render_page_header
+)
+
 import hashlib
 import json
 
@@ -26,40 +31,157 @@ st.set_page_config(
 
 render_sidebar()
 
+apply_portfolio_style()
+
 
 # ---------------------------------
 # Branded page header
 # ---------------------------------
 
-st.markdown("""
+
+st.html("""
 <style>
-.studio-header {
-    background: #102b50;
+
+.studio-hero {
+    background: linear-gradient(
+        135deg, #081B33, #102B50, #164B80
+    );
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 24px;
     color: white;
-    padding: 1.5rem 2rem;
-    border-radius: 16px;
-    margin-bottom: 1.5rem;
 }
 
-.studio-header h1 {
-    color: white;
-    margin: 0;
+.studio-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #93C5FD;
+    margin-bottom: 12px;
 }
 
-.studio-header p {
-    color: #e0eaf8;
+.studio-hero h1 {
+    font-size: 38px;
+    font-weight: 750;
+    color: white;
+    margin: 0 0 12px 0;
+}
+
+.studio-hero p {
+    color: #CBD5E1;
+    font-size: 16px;
+    line-height: 1.6;
     margin-bottom: 0;
 }
+
+.studio-workflow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 18px 0 28px 0;
+}
+
+.studio-step {
+    border: 1px solid rgba(127,145,170,0.3);
+    border-radius: 14px;
+    padding: 18px 10px;
+    text-align: center;
+}
+
+.studio-step-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.studio-step-title {
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.studio-step-description {
+    font-size: 12px;
+    opacity: 0.75;
+    margin-top: 5px;
+}
+
+@media (max-width: 700px) {
+
+    .studio-workflow {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .studio-hero {
+        padding: 24px;
+    }
+
+    .studio-hero h1 {
+        font-size: 30px;
+    }
+}
+
 </style>
 
-<div class="studio-header">
-    <h1>📄 AI Resume Studio</h1>
+<div class="studio-hero">
+
+    <div class="studio-eyebrow">
+        PERSONALIZED APPLICATION DOCUMENTS
+    </div>
+
+    <h1>AI Resume Studio</h1>
+
     <p>
-        Create personalized application documents
-        for your next career opportunity.
+        Transform your experience into compelling,
+        job-specific resumes and professional
+        cover letters.
     </p>
+
 </div>
-""", unsafe_allow_html=True)
+
+<div class="studio-workflow">
+
+    <div class="studio-step">
+        <div class="studio-step-icon">📄</div>
+        <div class="studio-step-title">
+            01 — Resume
+        </div>
+        <div class="studio-step-description">
+            Upload or reuse
+        </div>
+    </div>
+
+    <div class="studio-step">
+        <div class="studio-step-icon">🎯</div>
+        <div class="studio-step-title">
+            02 — Target Job
+        </div>
+        <div class="studio-step-description">
+            Select opportunity
+        </div>
+    </div>
+
+    <div class="studio-step">
+        <div class="studio-step-icon">✨</div>
+        <div class="studio-step-title">
+            03 — Generate
+        </div>
+        <div class="studio-step-description">
+            Personalize documents
+        </div>
+    </div>
+
+    <div class="studio-step">
+        <div class="studio-step-icon">✅</div>
+        <div class="studio-step-title">
+            04 — Review
+        </div>
+        <div class="studio-step-description">
+            Edit and download
+        </div>
+    </div>
+
+</div>
+""")
+
 
 
 # ---------------------------------
@@ -77,7 +199,7 @@ documents = st.session_state.studio_documents
 # Load candidate resume
 # ---------------------------------
 
-st.subheader("1. Your Resume")
+st.subheader("01 — Your Resume")
 
 resume_bytes = st.session_state.get(
     "resume_bytes"
@@ -126,7 +248,7 @@ except ValueError as error:
 
 st.divider()
 
-st.subheader("2. Select Your Target Job")
+st.subheader("02 — Select Your Target Job")
 
 applications = get_applications()
 
@@ -239,7 +361,7 @@ if not str(job.get("description") or "").strip():
 
 st.divider()
 
-st.subheader("3. Customize Your Documents")
+st.subheader("03 — Personalize Your Documents")
 
 style = st.selectbox(
     "Writing style",
@@ -310,7 +432,7 @@ workspace_id = hashlib.sha256(
 
 st.divider()
 
-st.subheader("4. Generate Application Documents")
+st.subheader("Generate Your Application Documents")
 
 document_type = st.radio(
     "Document type",
@@ -449,7 +571,7 @@ if document_key in documents:
 
     st.divider()
 
-    st.subheader(f"5. Review Your {document_type}")
+    st.subheader(f"04 — Review Your {document_type}")
 
     st.warning(
         "Review all AI-generated content before "
@@ -466,7 +588,7 @@ if document_key in documents:
     edited_content = st.text_area(
         "Edit your document",
         key=editor_key,
-        height=550
+        height=650
     )
 
     documents[document_key]["content"] = (
@@ -489,7 +611,7 @@ if document_key in documents:
     with col1:
 
         st.download_button(
-            "Download Word Document",
+            "📄 Download Word Document",
             data=create_word_document(
                 edited_content,
                 document_type
@@ -505,7 +627,7 @@ if document_key in documents:
     with col2:
 
         st.download_button(
-            "Download Text Document",
+            "⬇️ Download Text Document",
             data=edited_content.encode("utf-8"),
             file_name=f"{filename}.txt",
             mime="text/plain",
@@ -519,7 +641,7 @@ if document_key in documents:
 
 st.divider()
 
-with st.expander("Session Document History"):
+with st.expander("Your Generated Documents"):
 
     st.caption(
         f"{len(documents)} generated documents"
