@@ -32,6 +32,12 @@ def render_sidebar():
             icon="🎯"
         )
 
+        st.page_link(
+            "pages/7_Demo.py",
+            label="Interactive Demo",
+            icon="🚀"
+        )
+
         st.divider()
 
         st.caption("MY WORKSPACE")

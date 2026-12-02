@@ -444,7 +444,7 @@ def render_footer():
 
         <br>
 
-        Independent AI & Machine Learning Project
+        Designed and Developed by Huta Raj Banjade, Ph.D.
 
         <br>
 

@@ -1,7 +1,6 @@
 import streamlit as st
 
 from core.navigation import render_sidebar
-from core.search import render_search_form
 
 from core.branding import (
     apply_branding,
@@ -39,37 +38,45 @@ render_sidebar()
 
 render_hero()
 
+# ---------------------------------
+# Primary homepage actions
+# ---------------------------------
+
 left, right = st.columns(2)
 
 with left:
 
     if st.button(
-
         "🔍 Find My Job Matches",
-
+        key="home_search",
         type="primary",
-
         use_container_width=True
-
     ):
 
         st.switch_page("pages/1_Search.py")
 
 with right:
 
-    st.link_button(
-
-        "View Project on GitHub",
-
-        "https://github.com/Huta2018/Ai-Job-Radar",
-
+    if st.button(
+        "🚀 Interactive Demo",
+        key="home_demo",
         use_container_width=True
+    ):
 
-    )
+        st.switch_page("pages/7_Demo.py")
 
+st.caption(
+    "Explore the AI matching engine without "
+    "creating an account or uploading a resume."
+)
+
+st.markdown(
+    "[View Source Code on GitHub]"
+    "(https://github.com/Huta2018/Ai-Job-Radar)"
+)
 
 # ---------------------------------
-# Technical capability metrics
+# Technical capabilities
 # ---------------------------------
 
 render_capabilities()
@@ -154,72 +161,81 @@ with col3:
         )
 
 
+
 # ---------------------------------
-# Inline advanced search
+# How AI Job Radar works
 # ---------------------------------
 
 st.divider()
 
-st.subheader("Discover Your Next Opportunity")
+st.html("""
+<div class="radar-section">
+    <h2>How AI Job Radar Works</h2>
+    <p>From resume upload to your next opportunity.</p>
+</div>
+""")
 
-st.caption(
-    "Upload your resume and personalize "
-    "your job search."
-)
+steps = st.columns(4)
 
-search_col, info_col = st.columns(
-    [3, 2],
-    gap="large"
-)
+workflow = [
 
-with search_col:
+    (
+        "📄",
+        "01 — Upload",
+        "Provide your PDF or DOCX resume."
+    ),
 
-    render_search_form("homepage_search_v3")
+    (
+        "🔍",
+        "02 — Discover",
+        "Find jobs based on your career preferences."
+    ),
 
-with info_col:
+    (
+        "🧠",
+        "03 — Analyze",
+        "Explore semantic matches and skill gaps."
+    ),
 
-    st.markdown("### How it works")
+    (
+        "🎯",
+        "04 — Apply",
+        "Prepare documents and track applications."
+    )
 
-    st.markdown("""
+]
 
-    **01 — Upload your resume**
+for column, (icon, heading, description) in zip(
+    steps, workflow
+):
 
-    Provide your current PDF or DOCX resume.
+    with column:
 
-    **02 — Discover opportunities**
+        with st.container(border=True):
 
-    Retrieve job listings based on your
-    career preferences.
+            st.markdown(f"## {icon}")
 
-    **03 — Analyze your AI matches**
+            st.markdown(f"**{heading}**")
 
-    Compare semantic relevance, skill
-    coverage and keyword similarity.
+            st.caption(description)
 
-    **04 — Prepare your application**
 
-    Save opportunities and generate
-    personalized application documents.
+with st.expander("Privacy and Data Processing"):
 
-    """)
+    st.write(
+        "Uploaded resumes are processed within "
+        "the current application session."
+    )
 
-    with st.expander("Privacy and data processing"):
+    st.write(
+        "AI document generation sends extracted "
+        "resume text and job descriptions to OpenAI."
+    )
 
-        st.write(
-            "Your uploaded resume is processed "
-            "within the current application session."
-        )
-
-        st.write(
-            "If you request AI-generated documents, "
-            "the extracted resume text and job "
-            "description are sent to OpenAI."
-        )
-
-        st.write(
-            "Permanent authenticated workspace "
-            "storage is still under development."
-        )
+    st.write(
+        "Permanent authenticated workspace "
+        "storage is under development."
+    )
 
 
 # ---------------------------------
